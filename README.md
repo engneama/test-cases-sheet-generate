@@ -1,4 +1,4 @@
-# Test Cases Sheet Generate – Claude Skill
+# Generate Test Cases – Claude Skill
 
 Skill بتاخد **User Story / BRD / سكرين شوت / Figma / لينك** وتكتب منهم **Manual Test Cases** (Functional و Non-functional) بالإنجليزي في ملف Excel بنفس template الرفع بتاع الفريق بالظبط، ومعاه ملف **Coverage & Gaps** للمراجعة.
 
@@ -11,15 +11,15 @@ Skill بتاخد **User Story / BRD / سكرين شوت / Figma / لينك** و�
 ### Claude Code (أمر واحد)
 **macOS / Linux**
 ```bash
-git clone https://github.com/engneama/test-cases-sheet-generate.git ~/.claude/skills/test-cases-sheet-generate && pip3 install openpyxl
+git clone https://github.com/engneama/test-cases-sheet-generate.git ~/.claude/skills/generate-test-cases && pip3 install openpyxl
 ```
 **Windows (PowerShell)**
 ```powershell
-git clone https://github.com/engneama/test-cases-sheet-generate.git "$env:USERPROFILE\.claude\skills\test-cases-sheet-generate"; pip install openpyxl
+git clone https://github.com/engneama/test-cases-sheet-generate.git "$env:USERPROFILE\.claude\skills\generate-test-cases"; pip install openpyxl
 ```
 **التحديث لآخر نسخة**
 ```bash
-git -C ~/.claude/skills/test-cases-sheet-generate pull
+git -C ~/.claude/skills/generate-test-cases pull
 ```
 
 ### claude.ai (الويب أو الديسكتوب)
@@ -28,13 +28,14 @@ git -C ~/.claude/skills/test-cases-sheet-generate pull
 3. لازم يكون **Code execution** شغال عشان السكريبت يبني ملفات الـ Excel.
 
 ### مشاكل ممكن تقابلك
-- بعد التسطيب افتح **session جديدة** في Claude Code عشان يشوف الـ skill. تقدر كمان تستدعيها بالاسم: `/test-cases-sheet-generate`.
+- بعد التسطيب افتح **session جديدة** في Claude Code عشان يشوف الـ skill. تقدر كمان تستدعيها بالاسم: `/generate-test-cases`.
 - لازم يكون عندك `git` و `python3`. على الماك، أول مرة `git` بيشتغل ممكن يطلب تسطيب Command Line Tools، وافق.
 
 | المشكلة | السبب | الحل |
 |---|---|---|
 | `pip3` بيطلع `externally-managed-environment` | Python متسطب من Homebrew أو نسخة Linux جديدة | الـ skill اتسطبت بس `openpyxl` لأ. شغّل `pip3 install --user --break-system-packages openpyxl`، أو سيب Claude يسطبها أول ما يشغّل السكريبت |
-| `destination path already exists` | الـ skill متسطبة قبل كده | استخدم أمر التحديث: `git -C ~/.claude/skills/test-cases-sheet-generate pull` |
+| `destination path already exists` | الـ skill متسطبة قبل كده | استخدم أمر التحديث: `git -C ~/.claude/skills/generate-test-cases pull` |
+| الـ skill ظاهرة مرتين أو بالاسم القديم | متسطبة قبل كده باسم `test-cases-sheet-generate` | امسح القديمة: `rm -rf ~/.claude/skills/test-cases-sheet-generate` وبعدين شغّل أمر التسطيب اللي فوق |
 | الأمر مش شغال على Windows | `~` و `&&` بتوع الماك و Linux | استخدم أمر PowerShell اللي فوق |
 | Claude بيستخدم نسخة قديمة | عندك نسخة تانية بنفس الاسم (مثلاً مرفوعة على claude.ai) | خلّي نسخة واحدة بس: امسح القديمة أو استبدلها بالـ ZIP الجديد |
 | الـ skill مش ظاهرة في claude.ai | الأمر ده لـ Claude Code بس | ارفع الـ ZIP زي ما هو مشروح في قسم claude.ai |
@@ -51,7 +52,7 @@ git -C ~/.claude/skills/test-cases-sheet-generate pull
 ---
 
 ## تشغّله إزاي
-اكتب طلبك عادي وابعت معاه المدخلات. الـ skill بتشتغل لوحدها لما تلاقي جملة زي «اكتبلي test cases» أو «تيست كيسز» أو «شيت test cases» أو «test case sheet» أو «write test cases». لو ماشتغلتش، اكتب اسمها `test-cases-sheet-generate` صريح في الطلب.
+اكتب طلبك عادي وابعت معاه المدخلات. الـ skill بتشتغل لوحدها لما تلاقي جملة زي «اكتبلي test cases» أو «تيست كيسز» أو «شيت test cases» أو «test case sheet» أو «write test cases». لو ماشتغلتش، اكتب اسمها `generate-test-cases` صريح في الطلب.
 
 **مثال لطلب كامل**
 ```
@@ -153,7 +154,7 @@ Expected Results: The error message "<exact message>" is shown under the "<email
 **أمثلة غلط**: `Click "النماذج"` اسم زرار بالعربي (الصح `Click "Forms"`)، و`Click "النماذج (Forms)"` ترجمة بين أقواس، و`- اضغط على زر إرسال` خطوة مكتوبة عربي. السكريبت بيطلع تحذير لو لقى عربي في Title أو اسم عنصر عربي.
 
 ## الملفات اللي بتطلع
-**1. ملف الرفع `<Feature>_Test_Cases.xlsx`**: شيت واحد اسمه `Table 1`، أول صف فيه الـ 10 أعمدة دول بالترتيب، وكل صف بعده تيست كيس واحد. مفيش عمود ID ولا خلايا مدموجة ولا صفوف فاضية.
+**1. ملف الرفع `<Feature>_Generate_Test_Cases.xlsx`**: شيت واحد اسمه `Table 1`، أول صف فيه الـ 10 أعمدة دول بالترتيب، وكل صف بعده تيست كيس واحد. مفيش عمود ID ولا خلايا مدموجة ولا صفوف فاضية.
 
 | # | العمود | القيمة |
 |---|---|---|

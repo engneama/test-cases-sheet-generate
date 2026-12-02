@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build <Feature>_Test_Cases.xlsx and <Feature>_Coverage_and_Gaps.xlsx from one JSON file.
+"""Build <Feature>_Generate_Test_Cases.xlsx and <Feature>_Coverage_and_Gaps.xlsx from one JSON file.
 Usage: python3 build_xlsx.py data.json [out_dir]   (JSON schema: SKILL.md section 13)
 Prints the counts for the chat reply and warnings to fix; exits 1 when warnings exist."""
 import json, math, re, sys
@@ -145,7 +145,7 @@ def main():
             for i in cols:
                 text_checks(f"{name} row '{str(row[0])[:20]}'", str(row[i] or ""), warn)
 
-    f1, f2 = out / f"{feature}_Test_Cases.xlsx", out / f"{feature}_Coverage_and_Gaps.xlsx"
+    f1, f2 = out / f"{feature}_Generate_Test_Cases.xlsx", out / f"{feature}_Coverage_and_Gaps.xlsx"
     wb = Workbook(); wb.remove(wb.active)
     add_sheet(wb, "Table 1", TC, tc_rows); wb.save(f1)
     wb = Workbook(); wb.remove(wb.active)

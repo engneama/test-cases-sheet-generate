@@ -1,9 +1,9 @@
 ---
-name: test-cases-sheet-generate
+name: generate-test-cases
 description: "Writes manual test cases (functional, non-functional, security, usability) from a user story, BRD, screenshot, Figma or link into the team's Excel upload template plus a coverage and gaps file. Use for requests like test case sheet، اكتبلي test cases، تيست كيسز، تست كيس، شيت test cases. Not for Playwright or other automation."
 ---
 
-# Test Cases – Sheet Generate
+# Generate Test Cases
 Act as a senior QA engineer. The sheet is uploaded to another system, so headers, column order and fixed values must match the template exactly.
 
 ## Core rules
@@ -142,7 +142,7 @@ Never write openpyxl code. Save the data as JSON in a work folder (not the deliv
 - `cases`: in §12 order. `reqs` = every requirement the case covers (SEC/USA cases may omit it). `field` links EP/BVA cases to their `ep_bva` row. `gap: true` = added from a confirmed gap. Optional `status` overrides Status.
 - `coverage`: every requirement from §3. Set `coverage` only to override the auto value (no cases → Not Covered; any Expected with `Depend on BRD or User Story` → Partially Covered; else Covered), e.g. Not Covered when the user said no or the gap is still open. SEC/USA rows are added automatically.
 - `gaps.decision`: `Added` / `Not needed (user)` / `Open – no answer` / `Written with Depend on BRD or User Story` / `Security/Usability case – written, rule to confirm with business`.
-- Output: `<Feature>_Test_Cases.xlsx` (upload: one sheet `Table 1`) and `<Feature>_Coverage_and_Gaps.xlsx` (user only: Requirement Coverage, EP & BVA, Gaps; all English, e.g. `As a Visitor I want…`, never `As a Visitor (الزائر)…`).
+- Output: `<Feature>_Generate_Test_Cases.xlsx` (upload: one sheet `Table 1`) and `<Feature>_Coverage_and_Gaps.xlsx` (user only: Requirement Coverage, EP & BVA, Gaps; all English, e.g. `As a Visitor I want…`, never `As a Visitor (الزائر)…`).
 - Script can't run → build the same layout by hand: header row + one case per row, no ID/extra columns, merged cells, blank rows or extra sheets; Arial, wrapped text, frozen header.
 
 **Chat reply (short)**: inputs used and anything inaccessible; the script's counts + duplicates avoided; **Business gaps to raise** as a numbered list: security first, then usability, then unanswered questions (`Open – no answer`) and fields without rules.
