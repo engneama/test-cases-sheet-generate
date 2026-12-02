@@ -31,6 +31,8 @@ ARABIC = re.compile(r"[؀-ۿ]")
 QUOTED = re.compile(r'"[^"]*"|“[^”]*”')
 PLACEHOLDER = re.compile(r"<([^<>\n]{1,40})>")
 HTML_TAG = re.compile(r"^/?(script|img|svg|iframe|a|b|i|u|p|h[1-6]|body|div|span|input|style|link|object|embed)\b", re.I)
+UI_NAME = re.compile(r'(?:click|tap|select|choose|open|press|check|uncheck|go to)\s+(?:the\s+)?"[^"]*[\u0600-\u06FF][^"]*"'
+                     r'|"[^"]*[\u0600-\u06FF][^"]*"\s+(?:field|button|link|tab|page|menu|option|dropdown|checkbox|radio|icon|section|form|list|column)\b', re.I)
 VAGUE = re.compile(r"\b(works? (correctly|properly|fine)|as expected|properly)\b", re.I)
 
 
@@ -61,6 +63,8 @@ def add_sheet(wb, title, spec, rows):
 def text_checks(tag, value, warn):
     if ARABIC.search(QUOTED.sub("", value)):
         warn.append(f"{tag}: Arabic outside quotes (English sentences only, no bracket translations)")
+    if UI_NAME.search(value):
+        warn.append(f"{tag}: UI name in Arabic (use the English name, Core rule 3)")
     for p in PLACEHOLDER.findall(value):
         if not HTML_TAG.match(p):
             warn.append(f"{tag}: placeholder <{p}> left")
@@ -87,6 +91,8 @@ def main():
         tag = f"case {i} '{c.get('title', '')[:60]}'"
         if c.get("priority") not in ("High", "Medium", "Low"):
             warn.append(f"{tag}: priority must be High/Medium/Low")
+        if ARABIC.search(str(c.get("title") or "")):
+            warn.append(f"{tag}: Arabic in title (titles are English only, Core rule 3)")
         if not c["reqs"]:
             warn.append(f"{tag}: no reqs")
         for f in ("title", "details", "expected"):
